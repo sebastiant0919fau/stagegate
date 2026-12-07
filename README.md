@@ -1,6 +1,6 @@
 # StageGate: stage-gate compliance checker for marketing campaign approvals
 
-> CEN 4010 final project (Sebastian Thomas). **Repository:** `[ADD GITHUB URL]` | **Live demo / recording:** `[ADD URL]`
+> CEN 4010 final project (Sebastian Thomas). **Repository:** https://github.com/sebastiant0919fau/stagegate | **Live demo / recording:** `[ADD URL]`
 
 Marketing assets need up to three human reviews (Legal, Brand, Regional) before launch. Today those are requested over Slack and email, and under deadline pressure one gets skipped. **StageGate verifies that the required human reviews actually happened.** It does not review anything and never approves anything.
 
@@ -20,7 +20,7 @@ An optional **AI suggestion** can propose content flags from asset copy. It is a
 Prerequisites: Python 3.10 or newer. No pip packages are needed to run it.
 
 ```bash
-git clone <repo-url> && cd stagegate
+git clone https://github.com/sebastiant0919fau/stagegate.git && cd stagegate
 make run                      # or: PYTHONPATH=src python3 -m stagegate serve
 # open http://127.0.0.1:8000
 ```
