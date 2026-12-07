@@ -1,6 +1,6 @@
 # StageGate: stage-gate compliance checker for marketing campaign approvals
 
-> CEN 4010 final project (Sebastian Thomas). **Repository:** https://github.com/sebastiant0919fau/stagegate | **Live demo / recording:** `[ADD URL]`
+> CEN 4010 final project (Sebastian Thomas). **Repository:** https://github.com/sebastiant0919fau/stagegate | **Run it locally:** see Quick start below (no hosting needed)
 
 Marketing assets need up to three human reviews (Legal, Brand, Regional) before launch. Today those are requested over Slack and email, and under deadline pressure one gets skipped. **StageGate verifies that the required human reviews actually happened.** It does not review anything and never approves anything.
 
