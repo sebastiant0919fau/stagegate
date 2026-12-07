@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StageGate - Marketing Campaign Approvals</title>
+<link rel="stylesheet" href="/app.css"></head>
+<body>
+<header>
+  <div class="brand"><b>StageGate</b><span>stage-gate compliance checker</span></div>
+  <div class="who"><label>Signed in as <select id="user"></select></label>
+    <span id="role" class="pill"></span>
+    <span class="clock">Demo clock: <button data-adv="24">+24h</button><button data-adv="49">+49h</button><span id="now"></span></span></div>
+</header>
+<nav><button data-tab="assets" class="on">Assets</button><button data-tab="register">Register asset</button><button data-tab="ops">Operations</button></nav>
+<main>
+  <section id="tab-assets"><div class="cols"><div id="list" class="card"></div><div id="detail" class="card"><p class="muted">Select an asset.</p></div></div></section>
+  <section id="tab-register" hidden><div class="card narrow" id="regform"></div></section>
+  <section id="tab-ops" hidden><div class="card" id="ops"></div></section>
+</main>
+<div id="toast" role="status"></div>
+<script src="/app.js"></script></body></html>
