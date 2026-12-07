@@ -271,6 +271,13 @@ class StageGate:
         self.conn.commit()
         return sent
 
+    def my_tasks(self, user: User) -> list[dict]:
+        """Task + Queue view: open review stages owned by the caller's role, oldest first."""
+        rows = self.conn.execute(
+            "SELECT s.asset_id, s.stage, s.status, s.requested_at, a.title FROM stage_status s JOIN assets a USING(asset_id) "
+            "WHERE s.status IN ('NOT_STARTED','IN_PROGRESS') ORDER BY s.requested_at, s.asset_id").fetchall()
+        return [dict(r) for r in rows if STAGE_ROLE[r["stage"]] == user.role]
+
     def notifications(self, user: User) -> list[dict]:
         self._authorize(user, "view_notifications")
         return [dict(r) | {"recipients": json.loads(r["recipients_json"])}

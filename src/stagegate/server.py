@@ -155,6 +155,10 @@ def verify(app, user, body): return app.verify_audit(user)
 @_auth
 def notifications(app, user, body): return app.notifications(user)
 
+@route("GET", "/api/tasks")
+@_auth
+def tasks(app, user, body): return app.my_tasks(user)
+
 @route("POST", "/api/admin/sweep")
 @_auth
 def sweep(app, user, body): return app.run_sweep(user)

@@ -89,3 +89,12 @@ def test_nfr08_gate_is_the_only_writer_of_overall_status():
     src = inspect.getsource(svc)
     assert src.count("UPDATE assets SET overall_status") == 1     # only _recompute, which calls gate.evaluate
     assert not hasattr(svc.StageGate, "set_status") and not hasattr(svc.StageGate, "mark_ready")
+
+
+def test_fr03_task_queue_shows_each_role_only_its_own_open_stages(env):
+    a = env.register(title="Queue test", regions=["US", "MX"], contains_pricing=True)
+    assert [t["stage"] for t in env.app.my_tasks(env.u("legal_reviewer"))] == ["LEGAL"]
+    assert [t["stage"] for t in env.app.my_tasks(env.u("regional_reviewer"))] == ["REGIONAL"]
+    assert env.app.my_tasks(env.u("campaign_manager")) == []
+    env.review(a["asset_id"], "LEGAL")
+    assert env.app.my_tasks(env.u("legal_reviewer")) == []        # completed work leaves the queue
