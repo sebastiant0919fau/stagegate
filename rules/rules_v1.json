@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "effective_date": "2026-01-01",
+  "home_market": "US",
+  "description": "Baseline policy from Assignment 1: Legal for claims/pricing/regulated content, Brand for every customer-facing asset, Regional for any non-home market.",
+  "rules": [
+    {"rule_id": "R-LEGAL-CONTENT", "stage": "LEGAL",
+     "any": [{"flag": "contains_claims"}, {"flag": "contains_pricing"}, {"flag": "regulated_content"}]},
+    {"rule_id": "R-BRAND-CUSTOMER-FACING", "stage": "BRAND",
+     "any": [{"type_in": ["email", "paid_social", "display_ad", "landing_page", "organic_social"]}]},
+    {"rule_id": "R-REGIONAL-LOCALIZED", "stage": "REGIONAL",
+     "any": [{"region_not_home": true}]}
+  ]
+}

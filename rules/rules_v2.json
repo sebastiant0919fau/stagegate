@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "effective_date": "2026-06-01",
+  "home_market": "US",
+  "description": "Adds a Legal review for any asset that runs in the EU (local-regulatory exposure). Used to demonstrate rules versioning (NFR-03).",
+  "rules": [
+    {"rule_id": "R-LEGAL-CONTENT", "stage": "LEGAL",
+     "any": [{"flag": "contains_claims"}, {"flag": "contains_pricing"}, {"flag": "regulated_content"}]},
+    {"rule_id": "R-LEGAL-EU", "stage": "LEGAL",
+     "any": [{"region_in": ["EU"]}]},
+    {"rule_id": "R-BRAND-CUSTOMER-FACING", "stage": "BRAND",
+     "any": [{"type_in": ["email", "paid_social", "display_ad", "landing_page", "organic_social"]}]},
+    {"rule_id": "R-REGIONAL-LOCALIZED", "stage": "REGIONAL",
+     "any": [{"region_not_home": true}]}
+  ]
+}
