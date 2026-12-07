@@ -1,0 +1,33 @@
+digraph G {
+  graph [fontname="Helvetica", rankdir=LR, nodesep=0.28, ranksep=0.45, pad=0.2, dpi=200, newrank=true];
+  node  [fontname="Helvetica", fontsize=10, shape=box, style="rounded,filled", margin="0.12,0.08", width=1.75];
+  edge  [fontname="Helvetica", fontsize=8, color="#4A5568"];
+
+  subgraph cluster_a { label="1 INTAKE"; style="rounded"; color="#A0AEC0"; fontname="Helvetica-Bold"; fontsize=11;
+    intake [label="Intake Interface\nasset type, regions, flags\n(web form / POST /assets)", fillcolor="#BEE3F8", color="#2B6CB0"]; }
+  subgraph cluster_b { label="2 CONTEXT / RULES RETRIEVAL"; style="rounded"; color="#A0AEC0"; fontname="Helvetica-Bold"; fontsize=11;
+    rtab [label="Rules Table (versioned)\nrules_v1.json, rules_v2.json", fillcolor="#E2E8F0", color="#4A5568", shape=cylinder]; }
+  subgraph cluster_c { label="3 AI-ASSISTED PROCESSING"; style="rounded"; color="#A0AEC0"; fontname="Helvetica-Bold"; fontsize=11;
+    ai [label="AI Classification Assist\nsuggests flags + confidence\nREAD-ONLY, no write path", fillcolor="#E9D8FD", color="#6B46C1"];
+    reng [label="Rules Engine\nrequired stages + rules fired\nfail-safe: all 3 stages", fillcolor="#B2F5EA", color="#2C7A7B"]; }
+  subgraph cluster_d { label="4 CHECKING"; style="rounded"; color="#A0AEC0"; fontname="Helvetica-Bold"; fontsize=11;
+    reg  [label="Asset & Stage Registry\nstage state machine", fillcolor="#E2E8F0", color="#4A5568", shape=cylinder];
+    gate [label="Gate Check Service\nsole writer of\nREADY_TO_LAUNCH", fillcolor="#B2F5EA", color="#2C7A7B"]; }
+  subgraph cluster_e { label="5 HUMAN REVIEW / ESCALATION"; style="rounded"; color="#A0AEC0"; fontname="Helvetica-Bold"; fontsize=11;
+    rw  [label="Reviewer Workspace\nLegal / Brand / Regional\nmark Completed or Rejected", fillcolor="#BEE3F8", color="#2B6CB0"];
+    esc [label="Notification & Escalation\n48h stall, blocked launch", fillcolor="#FEEBC8", color="#B7791F"];
+    ov  [label="Override Console\nDirector only + reason", fillcolor="#FED7D7", color="#C53030"]; }
+  subgraph cluster_f { label="6 RESULT PRODUCTION"; style="rounded"; color="#A0AEC0"; fontname="Helvetica-Bold"; fontsize=11;
+    res [label="Launch-readiness result\nstatus view + tracker sync", fillcolor="#C6F6D5", color="#276749"];
+    dash[label="Ops Dashboard\naudit export + chain verify", fillcolor="#C6F6D5", color="#276749"]; }
+
+  iam [label="Identity & Access Control (every write action)", fillcolor="#2D3748", fontcolor=white, width=5, shape=box];
+  aud [label="Audit Log Store (append-only, hash-chained): every action, denial, notification, override", fillcolor="#2D3748", fontcolor=white, width=5, shape=box];
+
+  intake -> ai [style=dashed, color="#6B46C1", label=" copy text"];
+  ai -> intake [style=dashed, color="#6B46C1", label=" suggestion", constraint=false];
+  intake -> reng; rtab -> reng [label=" version N"]; reng -> reg [label=" required stages"];
+  rw -> reg [label=" decisions"]; reg -> gate; gate -> res; gate -> esc [label=" blocked"]; ov -> gate [color="#C53030", label=" override", fontcolor="#C53030"]; esc -> dash [style=dashed]; reg -> dash [style=dashed];
+  {rank=same; iam; aud}
+  intake -> iam [style=invis]; res -> aud [style=invis];
+}

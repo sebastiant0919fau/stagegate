@@ -1,0 +1,17 @@
+digraph G {
+  graph [fontname="Helvetica", rankdir=TB, nodesep=0.35, ranksep=0.45, pad=0.2, dpi=200];
+  node  [fontname="Helvetica", fontsize=12, shape=box, style="rounded,filled", margin="0.14,0.09"];
+  edge  [fontname="Helvetica", fontsize=10, color="#4A5568"];
+  subgraph cluster_dev { label="DEMONSTRATED: local machine (Python 3.10+, no pip dependencies)"; labeljust=l; fontname="Helvetica-Bold"; fontsize=12; style="rounded"; color="#2C7A7B";
+    br [label="Browser\nlocalhost:8000", fillcolor="#BEE3F8", color="#2B6CB0"];
+    pr [label="python -m stagegate serve\nHTTP server + service", fillcolor="#B2F5EA", color="#2C7A7B"];
+    st [label=".stagegate/ (git-ignored)\nstagegate.db, demo_tokens.json,\ntracker_mirror.jsonl", shape=folder, fillcolor="#E2E8F0", color="#4A5568"];
+    br -> pr [label=" HTTP"]; pr -> st; }
+  subgraph cluster_ci { label="AUTOMATED: GitHub Actions"; labeljust=l; fontname="Helvetica-Bold"; fontsize=12; style="rounded"; color="#4A5568";
+    ci [label="pytest on Python 3.10 - 3.13\n+ lint + mutation check", fillcolor="#E2E8F0", color="#4A5568"]; }
+  subgraph cluster_prod { label="NOT BUILT (next steps): production shape"; labeljust=l; fontname="Helvetica-Bold"; fontsize=12; style="rounded,dashed"; color="#A0AEC0";
+    p1 [label="SSO / OIDC replaces\ndemo tokens", fillcolor="#F7FAFC", color="#A0AEC0", style="rounded,filled,dashed"];
+    p2 [label="Managed Postgres\n+ backups (NFR-09, NFR-10)", fillcolor="#F7FAFC", color="#A0AEC0", style="rounded,filled,dashed"];
+    p3 [label="Real tracker API +\nemail / Slack channel", fillcolor="#F7FAFC", color="#A0AEC0", style="rounded,filled,dashed"]; }
+  pr -> p1 [style=invis]; st -> p2 [style=invis]; ci -> p3 [style=invis];
+}

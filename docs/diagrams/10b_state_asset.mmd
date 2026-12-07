@@ -1,0 +1,6 @@
+stateDiagram-v2
+  direction LR
+  [*] --> NOT_LAUNCH_READY: asset registered
+  NOT_LAUNCH_READY --> READY_TO_LAUNCH: every required stage COMPLETED
+  NOT_LAUNCH_READY --> READY_TO_LAUNCH: active Director override (reason logged)
+  READY_TO_LAUNCH --> NOT_LAUNCH_READY: resubmission (approvals and override voided)

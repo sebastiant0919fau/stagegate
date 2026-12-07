@@ -1,0 +1,62 @@
+erDiagram
+  ASSET ||--o{ STAGE_STATUS : "has required"
+  ASSET ||--o{ DETERMINATION : "records"
+  ASSET ||--o{ OVERRIDE_RECORD : "may have"
+  ASSET ||--o{ AUDIT_LOG : "history"
+  RULES_VERSION ||--o{ DETERMINATION : "applied in"
+  USER ||--o{ AUDIT_LOG : "acts"
+  ASSET {
+    int asset_id PK
+    string title
+    string type
+    json regions
+    json content_flags
+    string flags_source
+    json ai_suggested_flags
+    int rules_version FK
+    int revision
+    string overall_status
+    string created_by
+  }
+  STAGE_STATUS {
+    int asset_id FK
+    string stage "LEGAL BRAND REGIONAL"
+    string status
+    string reviewer_id
+    string comment
+    datetime requested_at
+  }
+  DETERMINATION {
+    int revision
+    int rules_version FK
+    json required_stages
+    json rules_fired
+    bool failsafe
+  }
+  OVERRIDE_RECORD {
+    int asset_id FK
+    int revision
+    string approver_id
+    string justification
+    bool active
+  }
+  RULES_VERSION {
+    int version PK
+    date effective_date
+    json rules
+  }
+  AUDIT_LOG {
+    int event_id PK
+    string event_type
+    string actor_id
+    datetime ts
+    json before_state
+    json after_state
+    string prev_hash
+    string hash
+  }
+  USER {
+    string user_id PK
+    string role
+    string token_hash
+  }

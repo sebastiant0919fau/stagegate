@@ -1,0 +1,28 @@
+sequenceDiagram
+  actor CM as Campaign Manager
+  actor RV as Reviewers
+  actor DR as Marketing Director
+  participant S as Service
+  participant G as Gate Check
+  participant AUD as Audit + Alerts
+  RV->>S: Brand: IN_PROGRESS then COMPLETED
+  S->>AUD: stage_status_change (actor, time)
+  S->>G: evaluate
+  G-->>S: not ready, missing LEGAL
+  CM->>S: request Ready to Launch
+  S->>G: evaluate
+  G-->>S: not ready
+  S->>AUD: launch_blocked, alert CM + Ops
+  S-->>CM: 200 ready=false, missing LEGAL
+  RV->>S: Brand tries to complete LEGAL
+  S->>AUD: access_denied
+  S-->>RV: 403
+  DR->>S: override + justification
+  alt reason missing or under 15 characters
+    S-->>DR: 400, nothing changes
+  else valid reason
+    S->>AUD: override (approver, reason, time)
+    S->>G: evaluate with override
+    G-->>S: ready, basis director_override
+    S-->>DR: 200 READY (LEGAL still Not Started)
+  end

@@ -1,0 +1,26 @@
+sequenceDiagram
+  actor CM as Campaign Manager
+  participant API as API + Access Control
+  participant AI as AI Assist (advisory)
+  participant RE as Rules Engine + Table
+  participant REG as Registry
+  participant AUD as Audit Log
+  CM->>API: paste asset copy, "Suggest flags"
+  API->>AI: suggest(text)
+  AI-->>CM: flags + confidence + evidence (SUGGESTION ONLY)
+  Note over CM,API: Human reviews, edits, confirms
+  CM->>API: register (final flags, confirmed)
+  alt not confirmed or invalid
+    API-->>CM: 400, nothing stored
+  else valid
+    API->>RE: determine(asset)
+    alt rules table unavailable
+      RE-->>API: all 3 stages (fail-safe)
+      API->>AUD: alert Marketing Ops
+    else table OK
+      RE-->>API: required stages + rules fired, version N
+    end
+    API->>REG: save asset, open required stages
+    API->>AUD: asset_registered, stages_determined
+    API-->>CM: 200 asset + required stages
+  end

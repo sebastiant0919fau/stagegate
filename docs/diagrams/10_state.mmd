@@ -1,0 +1,10 @@
+stateDiagram-v2
+  direction LR
+  state "Review stage (one per required stage)" as ST {
+    [*] --> NOT_STARTED
+    NOT_STARTED --> IN_PROGRESS: reviewer starts
+    IN_PROGRESS --> COMPLETED: reviewer approves
+    IN_PROGRESS --> REJECTED: reviewer rejects (comment required)
+    REJECTED --> NOT_STARTED: Campaign Manager resubmits (new revision)
+    COMPLETED --> NOT_STARTED: resubmission voids approval
+  }

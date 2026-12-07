@@ -1,0 +1,14 @@
+digraph G {
+  graph [fontname="Helvetica", rankdir=TB, nodesep=0.5, ranksep=0.5, newrank=true, pad=0.2, dpi=200];
+  node  [fontname="Helvetica", fontsize=12, shape=box, style="rounded,filled", margin="0.12,0.09", width=1.7];
+  edge  [fontname="Helvetica", fontsize=10, color="#4A5568"];
+  a1 [label=<<B>AI (advisory)</B><BR/>suggests content flags<BR/>with confidence + evidence>, fillcolor="#E9D8FD", color="#6B46C1"];
+  h1 [label=<<B>HUMAN</B><BR/>Campaign Manager<BR/>confirms or edits flags>, fillcolor="#BEE3F8", color="#2B6CB0"];
+  s1 [label=<<B>RULES</B> (version N)<BR/>which reviews<BR/>are required?>, fillcolor="#B2F5EA", color="#2C7A7B"];
+  h2 [label=<<B>HUMAN</B><BR/>owning role approves<BR/>or rejects each stage>, fillcolor="#BEE3F8", color="#2B6CB0"];
+  s2 [label=<<B>GATE</B><BR/>every required stage<BR/>Completed?>, fillcolor="#B2F5EA", color="#2C7A7B"];
+  h3 [label=<<B>HUMAN</B><BR/>Director overrides a<BR/>block, with a reason>, fillcolor="#FED7D7", color="#C53030"];
+  a1 -> h1 [style=dashed, color="#6B46C1"]; h1 -> s1; s1 -> h2; h2 -> s2; s2 -> h3 [label="blocked", color="#C53030", fontcolor="#C53030"];
+  {rank=same; a1; h1; s1}
+  {rank=same; h2; s2; h3}
+}

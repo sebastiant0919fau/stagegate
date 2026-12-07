@@ -1,0 +1,21 @@
+sequenceDiagram
+  actor OPS as Marketing Ops
+  actor RV as Legal Reviewer
+  actor CM as Campaign Manager
+  participant S as Service
+  participant AUD as Audit Log
+  participant TR as External tracker
+  OPS->>S: run sweep (scheduler or button)
+  alt stage open 48h or more, not yet alerted
+    S->>AUD: notification stage_stalled
+    S-->>OPS: alert (also to the Campaign Manager)
+  else under 48h or already alerted
+    S-->>OPS: nothing new (idempotent)
+  end
+  RV->>S: LEGAL rejected + comment
+  S->>AUD: stage_status_change
+  CM->>S: resubmit revised asset
+  Note over S: revision + 1, override voided, rules re-run on CURRENT version
+  S->>AUD: stages_determined, asset_resubmitted
+  S->>TR: push status (queued, retried if down)
+  Note over S,TR: A tracker failure never changes readiness

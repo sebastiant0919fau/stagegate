@@ -1,0 +1,18 @@
+digraph G {
+  graph [fontname="Helvetica", rankdir=TB, nodesep=0.5, ranksep=0.45, pad=0.2, dpi=200];
+  node  [fontname="Helvetica", fontsize=12, shape=box, style="rounded,filled", margin="0.16,0.1"];
+  edge  [fontname="Helvetica", fontsize=10, color="#4A5568"];
+  user [label="Browser user (any of 6 roles)", fillcolor="#BEE3F8", color="#2B6CB0"];
+  subgraph cluster_p { label=<<B>StageGate process</B>   python -m stagegate serve>; labeljust=l; fontname="Helvetica"; fontsize=12; style="rounded"; color="#2C7A7B";
+    ui  [label="Web UI  (static HTML + JS, web/)", fillcolor="#B2F5EA", color="#2C7A7B"];
+    api [label="HTTP API  (server.py)\nJSON REST; 401 / 403 / 400 / 404 / 409", fillcolor="#B2F5EA", color="#2C7A7B"];
+    svc [label="Application service  (service.py)\none method per use case", fillcolor="#B2F5EA", color="#2C7A7B"];
+  }
+  db  [label="SQLite database\nassets, stages, audit_log, ...", shape=cylinder, fillcolor="#E2E8F0", color="#4A5568"];
+  rj  [label="rules/rules_v*.json\n(published into the DB)", shape=note, fillcolor="#E2E8F0", color="#4A5568"];
+  tr  [label="tracker_mirror.jsonl\n(stand-in for external tracker)", shape=note, fillcolor="#E2E8F0", color="#4A5568"];
+  user -> ui [label=" HTTP"]; ui -> api [label=" fetch + bearer token"]; api -> svc;
+  svc -> db [label=" SQL, one transaction\n per use case"]; svc -> tr [label=" push, retried\n on failure", style=dashed];
+  rj -> db [label=" publish", style=dashed];
+  {rank=same; db; tr; rj}
+}

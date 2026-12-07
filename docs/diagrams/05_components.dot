@@ -1,0 +1,19 @@
+digraph G {
+  graph [fontname="Helvetica", rankdir=LR, nodesep=0.22, ranksep=0.9, pad=0.2, dpi=200];
+  node  [fontname="Helvetica", fontsize=12, shape=box, style="rounded,filled", margin="0.14,0.08"];
+  edge  [fontname="Helvetica", fontsize=10, color="#4A5568"];
+  server [label="server.py\nHTTP routes", fillcolor="#BEE3F8", color="#2B6CB0"];
+  svc [label="service.py (StageGate)\nauthorize -> validate\n-> change -> audit\n-> commit", fillcolor="#B2F5EA", color="#2C7A7B"];
+  auth  [label="auth.py\nIdentity & Access Control", fillcolor="#FED7D7", color="#C53030"];
+  rules [label="rules.py\nRules Engine + Rules Table", fillcolor="#B2F5EA", color="#2C7A7B"];
+  gate  [label="gate.py\nGate Check (pure function)", fillcolor="#B2F5EA", color="#2C7A7B"];
+  audit [label="audit.py\nAudit Log (hash chain)", fillcolor="#E2E8F0", color="#4A5568"];
+  integ [label="integration.py\nTracker adapter", fillcolor="#E2E8F0", color="#4A5568"];
+  db    [label="db.py\nSQLite schema + triggers", fillcolor="#E2E8F0", color="#4A5568"];
+  ai    [label="ai_assist.py\nAI Classification Assist\nimports only re, typing", fillcolor="#E9D8FD", color="#6B46C1", style="rounded,filled,bold"];
+  server -> svc; svc -> auth; svc -> rules; svc -> gate; svc -> audit; svc -> integ;
+  audit -> db; rules -> db; svc -> db;
+  svc -> ai [label=" suggest(text)\n returns flags only", style=dashed, color="#6B46C1", fontcolor="#6B46C1"];
+  note [label="No dependency from ai_assist to db,\nservice, gate or auth. An import test\nenforces it (test_nfr07_ai_module_...).", shape=plaintext, fontcolor="#6B46C1", fontsize=11];
+  ai -> note [style=invis];
+}

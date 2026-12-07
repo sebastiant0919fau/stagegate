@@ -1,0 +1,19 @@
+digraph G {
+  graph [fontname="Helvetica", rankdir=LR, nodesep=0.35, ranksep=1.1, pad=0.2, dpi=200];
+  node  [fontname="Helvetica", fontsize=12, shape=box, style="rounded,filled", margin="0.15,0.10"];
+  edge  [fontname="Helvetica", fontsize=10, color="#4A5568"];
+  cm [label="Campaign Manager\nregisters assets,\nrequests launch", fillcolor="#BEE3F8", color="#2B6CB0"];
+  rv [label="Legal / Brand / Regional\nreviewers\nrecord decisions", fillcolor="#BEE3F8", color="#2B6CB0"];
+  dir[label="Marketing Director\nonly role that can\noverride a block", fillcolor="#FED7D7", color="#C53030"];
+  ops[label="Marketing Ops Lead\nowns the process,\nreads audit, gets alerts", fillcolor="#BEE3F8", color="#2B6CB0"];
+  sys[label=<<B>StageGate</B><BR/>stage-gate<BR/>compliance checker<BR/><FONT POINT-SIZE="10">required reviews, tracking,<BR/>launch block, escalation,<BR/>audit trail</FONT>>, fillcolor="#2C7A7B", fontcolor=white, color="#234E52", fontsize=15, margin="0.3,0.25"];
+  ai [label="AI classification assist\n(suggests content flags;\nrecommendation only)", fillcolor="#E9D8FD", color="#6B46C1", style="rounded,filled,dashed"];
+  tr [label="Existing asset /\nproject tracker\n(receives status copies)", fillcolor="#E2E8F0", color="#4A5568"];
+  cm -> sys [label="register asset,\nrequest Ready to Launch"];
+  rv -> sys [label="Completed / Rejected\n+ comment"];
+  dir -> sys [label="documented override", color="#C53030", fontcolor="#C53030"];
+  sys -> ops [label="stall + block alerts,\naudit export"];
+  sys -> ai [label="asset copy", style=dashed, color="#6B46C1"];
+  ai -> sys [label="suggested flags\n(human confirms)", style=dashed, color="#6B46C1", fontcolor="#6B46C1"];
+  sys -> tr [label="status sync\n(one-way push)", style=dashed];
+}

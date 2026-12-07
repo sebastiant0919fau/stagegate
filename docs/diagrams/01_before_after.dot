@@ -1,0 +1,41 @@
+digraph G {
+  graph [fontname="Helvetica", rankdir=TB, nodesep=0.35, ranksep=0.5, pad=0.2, dpi=200, compound=true];
+  node  [fontname="Helvetica", fontsize=11, shape=box, style="rounded,filled", color="#2D3748", fillcolor="#EDF2F7", margin="0.14,0.08"];
+  edge  [fontname="Helvetica", fontsize=9, color="#4A5568"];
+
+  subgraph cluster_now {
+    label=<<B>TODAY: informal review "spiderweb"</B><BR/><FONT POINT-SIZE="9">Slack pings, email threads, doc comments. No record of what is required or done.</FONT>>; labeljust=l; fontsize=13; style="rounded,dashed"; color="#A0AEC0";
+    cm0  [label="Campaign Manager\n(sets the launch date)", fillcolor="#BEE3F8"];
+    lg0  [label="Legal", fillcolor="#FED7D7"];
+    br0  [label="Brand", fillcolor="#E9D8FD"];
+    rg0  [label="Regional", fillcolor="#B2F5EA"];
+    la0  [label="Asset launches\n(review status unclear)", fillcolor="#E2E8F0"];
+    cm0 -> lg0 [dir=both, style=dashed, color="#A0AEC0"];
+    cm0 -> br0 [dir=both, style=dashed, color="#A0AEC0"];
+    cm0 -> rg0 [dir=both, style=dashed, color="#A0AEC0"];
+    lg0 -> br0 [dir=both, style=dashed, color="#A0AEC0"];
+    br0 -> rg0 [dir=both, style=dashed, color="#A0AEC0"];
+    lg0 -> rg0 [dir=both, style=dashed, color="#A0AEC0"];
+    lg0 -> la0 [color="#C53030", style=bold, label=" a review is\n sometimes skipped", fontcolor="#C53030"];
+    br0 -> la0 [color="#A0AEC0", style=dashed]; rg0 -> la0 [color="#A0AEC0", style=dashed];
+  }
+
+  subgraph cluster_new {
+    label=<<B>PROPOSED: StageGate checks that the human reviews happened</B><BR/><FONT POINT-SIZE="9">The system never reviews and never approves. It records, checks and escalates.</FONT>>; labeljust=l; fontsize=13; style="rounded"; color="#2C7A7B";
+    cm1  [label="Campaign Manager\nregisters asset + attributes", fillcolor="#BEE3F8"];
+    re1  [label="Rules Engine\nwhich reviews are required?", fillcolor="#B2F5EA", color="#2C7A7B"];
+    lg1  [label="Legal review\n(human)", fillcolor="#FED7D7"];
+    br1  [label="Brand review\n(human)", fillcolor="#E9D8FD"];
+    rg1  [label="Regional review\n(human)", fillcolor="#B2F5EA"];
+    gt1  [label="Gate check\nall required stages Completed?", fillcolor="#B2F5EA", color="#2C7A7B"];
+    ok1  [label="Ready to Launch", fillcolor="#C6F6D5", color="#276749"];
+    bl1  [label="BLOCKED: alert Campaign Manager\n+ Marketing Ops", fillcolor="#FEEBC8", color="#B7791F"];
+    dr1  [label="Marketing Director override\n(written reason, logged)", fillcolor="#FED7D7", color="#C53030"];
+    cm1 -> re1; re1 -> lg1; re1 -> br1; re1 -> rg1;
+    lg1 -> gt1; br1 -> gt1; rg1 -> gt1;
+    gt1 -> ok1 [label=" yes", color="#276749"];
+    gt1 -> bl1 [label=" no", color="#B7791F"];
+    bl1 -> dr1 [style=dashed, label=" only a human\n Director can clear", color="#C53030", fontcolor="#C53030"];
+    dr1 -> ok1 [style=dashed, color="#C53030"];
+  }
+}
