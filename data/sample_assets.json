@@ -1,0 +1,10 @@
+{
+  "_synthetic": true,
+  "_note": "Invented campaign assets for demos and tests. No customer data, no real brands.",
+  "assets": [
+    {"title": "Spring Sale Email", "type": "email", "regions": ["US"], "flags": {"contains_pricing": true}},
+    {"title": "Brand Story Landing Page", "type": "landing_page", "regions": ["US"], "flags": {}},
+    {"title": "Mexico Launch Display Ad", "type": "display_ad", "regions": ["MX"], "flags": {}},
+    {"title": "Wellness Supplement Social Post", "type": "paid_social", "regions": ["US", "CA"], "flags": {"contains_claims": true, "regulated_content": true}}
+  ]
+}
