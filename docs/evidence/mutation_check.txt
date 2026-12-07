@@ -1,0 +1,13 @@
+[KILLED] gate ignores missing stages
+[KILLED] stage role check disabled
+[KILLED] override justification not enforced
+[KILLED] anyone can override
+[KILLED] audit append-only trigger removed
+[KILLED] AI suggestion confirmation skipped
+[KILLED] rules failsafe returns no stages
+[KILLED] stall threshold off by one hour
+[KILLED] revision counter not incremented on resubmit
+[EQUIVALENT] override row not deactivated (equivalent)
+[KILLED] rules version not recorded on asset
+
+11/11 mutants killed or proven equivalent; 0 survivors

@@ -1,0 +1,73 @@
+
+=== A. NORMAL PATH: pricing email in the home market needs Legal + Brand ===
+1 register
+  POST  /api/assets                            as campaign_manager   -> 200  asset #1 required=['LEGAL', 'BRAND'] rules_v1
+2 LEGAL start
+  PATCH /api/assets/1/stages/LEGAL             as legal_reviewer     -> 200  overall=NOT_LAUNCH_READY
+3 LEGAL complete
+  PATCH /api/assets/1/stages/LEGAL             as legal_reviewer     -> 200  overall=NOT_LAUNCH_READY
+2 BRAND start
+  PATCH /api/assets/1/stages/BRAND             as brand_reviewer     -> 200  overall=NOT_LAUNCH_READY
+3 BRAND complete
+  PATCH /api/assets/1/stages/BRAND             as brand_reviewer     -> 200  overall=READY_TO_LAUNCH
+4 launch check
+  POST  /api/assets/1/launch-check             as campaign_manager   -> 200  ready=True basis=all_required_stages_completed
+
+=== B. EXCEPTION PATH: block, wrong role, override rules ===
+5 register localized ad (no claims, regional only)
+  POST  /api/assets                            as campaign_manager   -> 200  asset #2 required=['BRAND', 'REGIONAL']
+6 wrong role tries to start REGIONAL (expect 403)
+  PATCH /api/assets/2/stages/REGIONAL          as brand_reviewer     -> 403  role 'brand_reviewer' may not update stage REGIONAL
+7 brand completes
+  PATCH /api/assets/2/stages/BRAND             as brand_reviewer     -> 200  
+7b
+  PATCH /api/assets/2/stages/BRAND             as brand_reviewer     -> 200  overall=NOT_LAUNCH_READY
+8 launch check with REGIONAL open (expect blocked)
+  POST  /api/assets/2/launch-check             as campaign_manager   -> 200  ready=False missing=['REGIONAL']
+9 override without justification (expect 400)
+  POST  /api/assets/2/override                 as marketing_director -> 400  override needs a written justification of at least 15 characters
+10 non-director override (expect 403)
+  POST  /api/assets/2/override                 as marketing_ops      -> 403  role 'marketing_ops' may not perform 'override'
+11 director override with reason
+  POST  /api/assets/2/override                 as marketing_director -> 200  ready=True basis=director_override
+
+=== C. AI ASSIST: suggestion only, human confirms ===
+12 ask for suggestion
+  POST  /api/assets/suggest-flags              as campaign_manager   -> 200  suggested=['contains_pricing', 'contains_claims', 'regulated_content']
+13 register WITHOUT confirming (expect 400)
+  POST  /api/assets                            as campaign_manager   -> 400  AI-suggested flags must be explicitly confirmed by the Campaign Manager
+14 register WITH confirmation
+  POST  /api/assets                            as campaign_manager   -> 200  asset #3 source=ai_suggestion_confirmed required=['LEGAL', 'BRAND']
+
+=== D. REJECTION, RESUBMISSION, ESCALATION ===
+15 legal start
+  PATCH /api/assets/3/stages/LEGAL             as legal_reviewer     -> 200  
+16 legal rejects with reason
+  PATCH /api/assets/3/stages/LEGAL             as legal_reviewer     -> 200  overall=NOT_LAUNCH_READY
+17 resubmit revised asset
+  POST  /api/assets/3/resubmit                 as campaign_manager   -> 200  revision=2 stages=['NOT_STARTED', 'NOT_STARTED']
+18 advance demo clock 49h
+  POST  /api/demo/advance-clock                as anonymous          -> 200  2026-12-09T02:06:50+00:00
+19 escalation sweep
+  POST  /api/admin/sweep                       as marketing_ops      -> 200  3 stalled stage alert(s)
+
+=== E. AUDIT ===
+20 audit log for asset 2 (ops)
+  GET   /api/assets/2/audit-log                as marketing_ops      -> 200  11 events
+21 audit log as campaign manager (expect 403)
+  GET   /api/assets/2/audit-log                as campaign_manager   -> 403  role 'campaign_manager' may not perform 'view_audit'
+22 verify audit hash chain
+  GET   /api/audit/verify                      as marketing_ops      -> 200  {'ok': True, 'events_checked': 28}
+
+Audit export, asset #2:
+  #9   2026-12-07T01:06:50  asset_registered       campaign_manager1    
+  #10  2026-12-07T01:06:50  stages_determined      system               
+  #11  2026-12-07T01:06:50  access_denied          brand_reviewer1      update_stage:REGIONAL->IN_PROGRESS: role 'brand_reviewer' may not update stage REGIONAL
+  #12  2026-12-07T01:06:50  stage_status_change    brand_reviewer1      
+  #13  2026-12-07T01:06:50  stage_status_change    brand_reviewer1      
+  #14  2026-12-07T01:06:50  launch_blocked         campaign_manager1    
+  #15  2026-12-07T01:06:50  notification           system               launch_blocked  -> ['campaign_manager1', 'marketing_ops1']
+  #16  2026-12-07T01:06:50  access_denied          marketing_ops1       override: role 'marketing_ops' may not perform 'override'
+  #17  2026-12-07T01:06:50  override               marketing_director1  MX lead approved by phone; written sign-off follows Monday
+  #18  2026-12-07T01:06:50  overall_status_change  marketing_director1  
+  #25  2026-12-09T02:06:50  notification           system               stage_stalled REGIONAL -> ['campaign_manager1', 'marketing_ops1']
