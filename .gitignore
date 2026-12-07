@@ -1,0 +1,10 @@
+.stagegate/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.venv/
+.ruff_cache/
+.env
+build/
+dist/
