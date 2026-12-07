@@ -4,7 +4,7 @@
 |---|---|---|---|
 | FR-01 | 16 | 16 | `test_fr01_fr02_attribute_matrix`, `test_fr01_invalid_intake_is_rejected` |
 | FR-02 | 12 | 12 | `test_fr01_fr02_attribute_matrix`, `test_fr02_reasons_name_the_rules_that_fired`, `test_fr02_malformed_rules_table_cannot_be_published`, `test_fr02_versions_must_be_sequential` |
-| FR-03 | 4 | 4 | `test_fr03_status_persists_with_identity_and_timestamp`, `test_fr03_illegal_transitions_are_refused`, `test_fr03_rejection_requires_a_comment`, `test_fr03_stage_not_required_for_asset_is_refused` |
+| FR-03 | 5 | 5 | `test_fr03_status_persists_with_identity_and_timestamp`, `test_fr03_illegal_transitions_are_refused`, `test_fr03_rejection_requires_a_comment`, `test_fr03_stage_not_required_for_asset_is_refused`, `test_fr03_task_queue_shows_each_role_only_its_own_open_stages` |
 | FR-04 | 3 | 3 | `test_fr04_incomplete_required_stage_blocks_ready_to_launch`, `test_fr04_all_required_completed_allows_ready`, `test_fr04_rejected_stage_still_blocks` |
 | FR-05 | 10 | 10 | `test_fr05_override_without_real_justification_is_rejected`, `test_fr05_non_directors_cannot_override_and_the_attempt_is_logged`, `test_fr05_valid_override_is_recorded_with_all_fields`, `test_fr05_override_not_needed_when_everything_is_complete`, `test_fr05_resubmission_voids_the_override` |
 | FR-06 | 6 | 6 | `test_fr06_no_alert_just_before_threshold_alert_exactly_at_it`, `test_fr06_recipients_are_campaign_manager_and_marketing_ops`, `test_fr06_sweep_is_idempotent`, `test_fr06_completed_and_rejected_stages_do_not_alert`, `test_fr06_configurable_threshold`, `test_fr06_only_ops_can_trigger_a_sweep` |

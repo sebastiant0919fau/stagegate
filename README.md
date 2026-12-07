@@ -39,7 +39,7 @@ Or run it scripted: `make demo` (with the server running) writes `docs/evidence/
 ## Test
 ```bash
 pip install pytest           # only dev dependency
-make test                    # 73 tests, about 3 seconds
+make test                    # 74 tests, about 3 seconds
 make mutation                # breaks the code 11 ways, confirms tests notice
 make evidence                # regenerates docs/evidence/traceability_matrix.md
 ```
@@ -47,7 +47,7 @@ make evidence                # regenerates docs/evidence/traceability_matrix.md
 ## Architecture
 ![architecture](docs/diagrams/03_architecture_pipeline.png)
 
-Details, component-to-requirement map and more diagrams (context, container, component, sequence, state, ER, deployment): [`docs/architecture.md`](docs/architecture.md).
+StageGate is the course's **Canonical Architecture (6): Case and Workflow Intelligence Agentic AI Pipeline**. Details, element-to-component-to-requirement map and more diagrams (context, container, component, sequence, state, ER, deployment): [`docs/architecture.md`](docs/architecture.md).
 
 ```
 src/stagegate/   service.py  gate.py  rules.py  auth.py  audit.py  ai_assist.py  integration.py  server.py  web/
